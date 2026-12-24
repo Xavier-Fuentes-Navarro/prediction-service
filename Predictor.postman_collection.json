@@ -1,0 +1,53 @@
+{
+  "info": {
+    "name": "Predictor",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Estado 3002",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3002/health",
+        "header": []
+      }
+    },
+    {
+      "name": "Predecir",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3002/predictions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"features\": [\n    1.315,\n    1.81,\n    1.27,\n    8,\n    0,\n    9,\n    30\n  ],\n  \"meta\": {\n    \"featureCount\": 7,\n    \"source\": \"orchestrator\",\n    \"dataId\": \"6772c1f3e2a0b12345678901\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "ready",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3002/ready"
+      }
+    },
+    {
+      "name": "features",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3002/features"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}

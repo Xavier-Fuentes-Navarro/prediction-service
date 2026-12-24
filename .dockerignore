@@ -1,0 +1,8 @@
+node_modules
+data
+db
+.env
+.venv
+.git
+*.csv
+SOD_SinInstalar.html
