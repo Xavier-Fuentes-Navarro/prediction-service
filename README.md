@@ -1,6 +1,6 @@
 # prediction-service
 
-Antes de arrancar, prepara los archivos privados de model/ según las instrucciones de orchestrator-service.
+El directorio `bundled/` incluye el modelo ONNX entrenado, su normalización y ejemplos sintéticos de prueba. Si se entrena otro modelo local en `model/`, se utilizará ese conjunto completo.
 
 Con Node.js 24 ejecuta npm ci y después npm start. Para el despliegue conjunto consulta orchestrator-service/README.md.
 

@@ -1,11 +1,14 @@
+import {existsSync} from 'node:fs'
 import {serve,store,check,read} from '../common.js'
 import ort from 'onnxruntime-node'
 const db=await store('predictions')
+// El entrenamiento local puede sustituir el conjunto completo incluido en Git.
+const modelDir=existsSync('model/mlp.onnx')?'model':'bundled'
 let model
-const norm=read("model/normalizacion.json")
+const norm=read(modelDir+'/normalizacion.json')
 const modelVersion=process.env.MODEL_VERSION||"v1.0"
- ort.InferenceSession.create('model/mlp.onnx',{intraOpNumThreads:1}).then(x=>{model=x}).catch(e=>console.error(e.message))
-const report=read('model/report.json')
+ ort.InferenceSession.create(modelDir+'/mlp.onnx',{intraOpNumThreads:1}).then(x=>{model=x}).catch(e=>console.error(e.message))
+const report=read(modelDir+'/report.json')
 export const prediction=serve(3002,{
  'GET /features':()=>({features:norm.features}),
  'GET /ready':()=>model?{ready:true,modelVersion}:{ready:false,modelVersion,message:'Model is not ready'},
